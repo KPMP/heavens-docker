@@ -27,6 +27,8 @@ RUN ln -s /opt/bin/httpd-shib-foreground /usr/local/bin && ln -s /opt/etc/httpd/
 RUN cp /etc/apache2/mods-available/ssl.load /etc/apache2/mods-enabled && cp /etc/apache2/mods-available/socache_shmcb.load /etc/apache2/mods-enabled && cp /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled && cp /etc/apache2/mods-available/headers.load /etc/apache2/mods-enabled && cp /etc/apache2/mods-available/proxy.load /etc/apache2/mods-enabled && cp /etc/apache2/mods-available/proxy_http.load /etc/apache2/mods-enabled
 
 COPY ./container_files/etc/shibboleth/attribute-map.xml /etc/shibboleth/attribute-map.xml
+COPY --chown=_shibd:_shibd ./container_files/etc/shibboleth/protocols.xml /etc/shibboleth/protocols.xml
+ADD --chmod=644 https://incommon.org /certs/inc-md-cert-mdq.pem
 
 RUN echo "************** Built Apache WITH Shibboleth **************"
 
